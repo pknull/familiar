@@ -438,10 +438,7 @@ impl DaemonConfig {
             }
         }
         // Tag filter
-        if !self.tag_filter.is_empty() && !self.tag_filter.iter().any(|t| tags.contains(t)) {
-            return false;
-        }
-        true
+        self.tag_filter.is_empty() || self.tag_filter.iter().any(|t| tags.contains(t))
     }
 }
 

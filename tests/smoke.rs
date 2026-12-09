@@ -10,16 +10,12 @@ use std::process::Command;
 use tempfile::TempDir;
 
 /// Get the path to the built binary.
+///
+/// Cargo sets `CARGO_BIN_EXE_<name>` for integration tests. Deriving the path
+/// from `current_exe()` breaks when the test executable is not under
+/// `target/<profile>/deps` (newer cargo places it under `target/<profile>/build`).
 fn binary() -> PathBuf {
-    let mut path = std::env::current_exe()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_path_buf();
-    path.push("familiar");
-    path
+    PathBuf::from(env!("CARGO_BIN_EXE_familiar"))
 }
 
 /// Run familiar with args, using a temp directory as HOME to isolate config/state.
