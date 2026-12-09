@@ -21,7 +21,7 @@ clap = { version = "4", features = ["derive"] }
 thiserror = "1"
 anyhow = "1"
 async-trait = "0.1"
-rusqlite = { version = "0.31", features = ["bundled-sqlcipher-vendored-openssl"] }
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl", "fallible_uint"] }
 rand = "0.8"
 hex = "0.4"
 rustyline = "14"
@@ -44,7 +44,7 @@ jsonschema = "0.18"
 tempfile = "3"
 tokio-test = "0.4"
 # Raw keyed access in tests to corrupt the store and force bind failures.
-rusqlite = { version = "0.31", features = ["bundled-sqlcipher-vendored-openssl"] }
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl", "fallible_uint"] }
 
 [lib]
 name = "familiar"

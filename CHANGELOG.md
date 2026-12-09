@@ -10,6 +10,7 @@ All notable changes to familiar are documented here. The format follows [Keep a 
 - `task_offer` handling now binds the claimed servitor identity to the signing feed author.
 - Automatic task assignment now fails closed unless `[agent].trusted_servitors` is non-empty and contains the offering servitor. Published-profile and planner-basis verification is mandatory, and the `verify_servitor_profile` opt-out has been removed.
 - Discord guild admission now fails closed: an empty `guild_allowlist` admits no guilds and produces a startup warning.
+- `rusqlite` 0.31 → 0.43 (same `bundled-sqlcipher-vendored-openssl` linkage, plus `fallible_uint`) moves the bundled SQLCipher from 4.5.3 (SQLite 3.39.4) to 4.20.0 (SQLite 3.54.1), clearing RUSTSEC-2026-0459. Encrypted databases written by the 0.31 build open, read and accept writes in the new one, and the reverse held in a throwaway-database test.
 
 ### Changed
 
